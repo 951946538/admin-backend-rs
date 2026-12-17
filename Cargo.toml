@@ -1,0 +1,33 @@
+[package]
+name = "admin-backend-rs"
+version = "0.5.0"
+edition = "2021"
+description = "admin-backend 的 Rust 重构版（API 契约与 Go 版 v0.5.0 保持一致）"
+
+[dependencies]
+# Web 框架（Gin 的等价物）
+axum = "0.8"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+tower-http = { version = "0.6", features = ["cors"] }
+
+# 序列化 / 配置
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+
+# 数据库（GORM 的等价物，运行时查询）
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "mysql", "macros"] }
+
+# 认证
+jsonwebtoken = "9"
+bcrypt = "0.15"
+
+# 日志（zap 的等价物）
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+tracing-appender = "0.2"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true

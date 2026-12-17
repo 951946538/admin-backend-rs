@@ -1,0 +1,18 @@
+# 编译产物
+/target/
+# 中文工作区专用：target 目录指向 ASCII 路径的构建配置（机器相关，不提交）
+.cargo/
+
+*.exe
+
+# 运行时日志（目录通过 log/.gitkeep 保留）
+log/*.log
+log/*.gz
+log/*.log.*
+
+# 本地环境配置（含真实密码时改为忽略 config.yaml）
+*.local.yaml
+
+# IDE
+.idea/
+.vscode/

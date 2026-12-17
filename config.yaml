@@ -1,0 +1,28 @@
+# 服务配置
+server:
+  port: 8080
+
+# MySQL 数据库配置（请修改为你的实际账号密码）
+database:
+  host: 127.0.0.1
+  port: 3306
+  username: root
+  password: "123456"
+  dbname: admin_system
+  max_idle_conns: 10
+  max_open_conns: 100
+
+# 认证配置（jwt_secret 请在 config.local.yaml 中覆盖为随机长字符串）
+auth:
+  jwt_secret: "dev-only-secret-change-me"
+  expire_hours: 72
+
+# 日志配置（文件日志输出到 log/ 目录，按天轮转）
+log:
+  level: info        # debug / info / warn / error
+  dir: ./log
+  filename: app.log
+  max_size: 100      # 占位字段：Go 版按大小轮转；Rust 版按天轮转（差异见 README）
+  max_backups: 30    # 占位字段
+  max_age: 30        # 占位字段
+  compress: false    # 占位字段
